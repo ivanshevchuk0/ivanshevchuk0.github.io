@@ -94,10 +94,6 @@ figcaption{font-size:14px;color:var(--muted);margin-top:15px}
   }
 }
 
-.field.ready svg{cursor:crosshair}
-.field .launch{position:static;width:auto;height:auto;margin:0 auto;padding:6px;transform:none;font-size:11px;color:var(--accent)}
-.field output{display:block;position:absolute;inset:auto 0;text-align:center;font-size:10px;pointer-events:none}
-.field:has(.launch[hidden]){padding-bottom:29px}
 .workers{display:flex;align-items:center;gap:14px}
 .workers button{margin:0;padding:6px 10px;font:inherit;border-bottom:1px solid var(--line)}
 .workers [aria-pressed=true]{color:var(--accent);border-color:currentColor}

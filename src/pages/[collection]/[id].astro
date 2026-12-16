@@ -1,6 +1,7 @@
 ---
 // Median total_ms pairs (scan, heap), 16/64/256/512 partitions, pthread-sort-scaling@3c60bf9.
 import times from '../../worker-times.json'
+import MaskLab from '../../components/MaskLab.astro'
 import Layout from '../../components/Layout.astro'
 import {getCollection,render} from 'astro:content'
 import {Image} from 'astro:assets'
@@ -31,6 +32,7 @@ const max=Math.max(...(project?.chart||[]).flatMap(([,a,b])=>[a,b]))
   </div>
 })}
 <output>Compare a row</output><figcaption>{project.caption}</figcaption></figure>}
+{['visionlab','bounding-box'].includes(entry.id)&&<MaskLab/>}
 <div class="prose"><Content/></div>
 {entry.id==='visionlab'&&<figure><Image src={demo} widths={[360,720,1080,1440]} sizes="(max-width: 800px) 90vw, 720px" alt="Webcam input, red hue mask, cleaned mask and resulting gray composite in VisionLab"/><figcaption>Offline replay with a gray background. The mask misses parts of the shirt.</figcaption></figure>}
 <a class="more" href={'/'+entry.collection+'/'}>← All {entry.collection}</a></article></Layout>

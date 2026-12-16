@@ -1,4 +1,4 @@
-export function grid(){
+export function drawField(ink:string,paper:string,red:string){
   const n=44
   const points=Array.from({length:n+1},(_,i)=>Array.from({length:n+1},(_,j)=>{
     const x=j/n*2-1,y=i/n*2-1
@@ -6,10 +6,6 @@ export function grid(){
     const z=198*peak(.12,-.16,4.7)+75*peak(-.77,.25,8)-69*peak(.42,.52,8)+30*Math.sin(4*x-2*y)
     return [Math.round(300+148*x-131*y),Math.round(260+73*x+69*y-z),z]
   }))
-  return points
-}
-export function drawField(ink:string,paper:string,red:string){
-  const points=grid(), n=points.length-1
   // Discrete ascent on the original orange transect, x = 25/22 - 1.
   const section=points.map(row=>row[25])
   const summit=section.reduce((best,p,i)=>p[2]>section[best][2]?i:best,0)

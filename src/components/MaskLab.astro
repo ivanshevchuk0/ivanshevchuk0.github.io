@@ -1,0 +1,39 @@
+<figure class="lab" hidden>
+  <div class="micro">Experiment &nbsp; / &nbsp; 100 × 100 pixels</div>
+  <h2>Same mask area, different work</h2>
+  <div class="bench">
+    <canvas tabindex="0" width="500" height="500" aria-label="Mask and orange bounding rectangle. Arrow keys move the brush. Space paints."></canvas>
+    <div>
+      <div class="presets" role="group" aria-label="Mask geometry">
+        {['Pair','Square','Diagonal','Draw'].map(name=><button type="button" aria-pressed={name==='Pair'?'true':'false'}>{name}</button>)}
+      </div>
+      <label>Separation <input type="range" min="0" max="80" value="28" aria-label="Gap between squares in pixels"/></label>
+      <label><input type="checkbox" checked/> Dilate &amp; blur</label>
+      <dl>
+        <dt>Input pixels</dt><dd></dd>
+        <dt>After filtering</dt><dd></dd>
+        <dt>Inside rectangle</dt><dd></dd>
+      </dl>
+      <output></output>
+      <p>Move the squares apart or select Draw to paint.</p>
+    </div>
+  </div>
+  <figcaption>The orange rectangle encloses every nonzero mask pixel. Its area determines how many pixels are blended. This model starts after segmentation and counts pixels, not milliseconds.</figcaption>
+</figure>
+<script is:inline defer src="/mask.js"></script>
+<style>
+.lab{margin:50px 0;border-block:1px solid var(--line);padding:26px 0}
+h2{font-size:clamp(25px,4vw,36px);margin:10px 0 24px}
+.bench{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5%;font-size:14px}
+canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+.presets,dl{display:flex;justify-content:space-between}
+button{font:inherit;margin:0;padding:7px 2px;border-bottom:1px solid var(--line)}
+[aria-pressed=true],output{color:var(--accent);border-color:currentColor}
+label{display:flex;align-items:center;gap:10px;margin-top:14px}
+input{accent-color:var(--accent);margin:0;min-width:0}
+input[type=range]{width:100%;height:28px}
+dl{display:grid;grid-template-columns:1fr auto;gap:5px;border-top:1px solid var(--line);padding-top:14px}
+dd,output{font:14px/1.5 'IBM Plex Mono',monospace;text-align:right;margin:0}
+p{margin-top:10px;color:var(--muted);min-height:3.1em}
+@media(max-width:680px){.bench{grid-template-columns:1fr;gap:14px}canvas{max-width:360px;margin:auto}}
+</style>
