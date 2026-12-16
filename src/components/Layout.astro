@@ -8,7 +8,7 @@ import {github,linkedin} from '../identity'
 interface Props {title:string;description:string;section?:string;date?:string;repo?:string;missing?:boolean}
 const {title,description,section,date,repo,missing}=Astro.props
 const absolute=(path:string)=>new URL(path,Astro.site).href
-const home=absolute('/'), page=absolute(Astro.url.pathname), person={'@id':home+'#ivan'}, website={'@id':home+'#site'}
+const home=absolute('/'), page=absolute(Astro.url.pathname), person={'@id':'https://ivanshevchuk0.github.io/#ivan'}, website={'@id':home+'#site'}
 const photo=absolute((await getImage({src:face,format:'webp',width:339})).src)
 const nav=['Projects','Writing','Research','About']
 const current=Astro.url.pathname.split('/')[1]

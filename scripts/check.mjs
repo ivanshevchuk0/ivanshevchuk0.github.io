@@ -1,7 +1,7 @@
 import {load} from 'cheerio'
 import {existsSync,readFileSync,copyFileSync,mkdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const base='https://ivanshevchuk0.github.io/'
+const base='https://ivanshevchuk.dev/'
 const sample='examples/advertising-reporting/example-output'
 mkdirSync('dist/'+sample,{recursive:true})
 copyFileSync(sample+'/report.html','dist/'+sample+'/report.html')
@@ -27,13 +27,18 @@ for(const url of urls){
     assert(existsSync('dist'+dest),dest)
     if(target.hash)assert(load(read(dest))('[id]').toArray().some(n=>n.attribs.id===target.hash.slice(1)),target.href)
   }
-  if(path==='/work/')continue
   assert.equal($('meta[property="og:url"]').attr('content'),url)
+  assert($('meta[property="og:image"]').attr('content').startsWith(base))
+  if(path==='/work/')continue
   const graph=JSON.parse($('script[type="application/ld+json"]').text())['@graph']
   const node=type=>graph.find(n=>n['@type']===type)
   const person=node('Person')
-  assert.equal(person['@id'],base+'#ivan')
-  assert.equal(person.sameAs.length,2)
+  assert.equal(person['@id'],'https://ivanshevchuk0.github.io/#ivan')
+  assert.equal(person.url,base)
+  assert.equal(node('WebSite').url,base)
+  assert.deepEqual(person.alternateName,['Іван Шевчук','Иван Шевчук'])
+  assert.deepEqual(person.sameAs,['https://github.com/ivanshevchuk0','https://www.linkedin.com/in/ivan-shevchuk-7b3484342/'])
+  assert(!JSON.stringify(graph).replaceAll(person['@id'],'').includes('https://ivanshevchuk0.github.io/'))
   assert(existsSync('dist'+new URL(person.image).pathname))
   assert(node('WebSite')&&(node('ProfilePage')||node('WebPage')))
   if(path!=='/')assert(node('BreadcrumbList'))

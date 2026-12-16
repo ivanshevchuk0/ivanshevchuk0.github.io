@@ -5,7 +5,7 @@ from urllib.error import HTTPError
 from xml.etree import ElementTree
 from html.parser import HTMLParser
 
-BASE = 'https://ivanshevchuk0.github.io/'
+BASE = 'https://ivanshevchuk.dev/'
 
 class Head(HTMLParser):
     def __init__(self):
@@ -50,7 +50,7 @@ for url in urls:
     assert parser.canonical == url, url
     if url != BASE+'work/':
         person = next(obj for obj in parser.graph if obj['@type'] == 'Person')
-        assert person['@id'] == BASE+'#ivan'
+        assert person['@id'] == 'https://ivanshevchuk0.github.io/#ivan'
         assert 'https://github.com/ivanshevchuk0' in person['sameAs']
         assert 'https://www.linkedin.com/in/ivan-shevchuk-7b3484342/' in person['sameAs']
     print('200', url)
@@ -60,3 +60,18 @@ except HTTPError as error:
     assert error.code == 404
 else:
     raise RuntimeError('Expected HTTP 404')
+
+# Check HTTPS certificates and the first redirect status as well as the final path.
+from urllib.request import HTTPRedirectHandler, build_opener
+
+class PermanentRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if code not in (301, 308) or not newurl.startswith(BASE):
+            raise RuntimeError(f'Unexpected redirect from {req.full_url} to {newurl} ({code})')
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+opener = build_opener(PermanentRedirects())
+for prefix in ['https://ivanshevchuk0.github.io/', 'https://www.ivanshevchuk.dev/', 'http://ivanshevchuk.dev/']:
+    for path in ['', 'projects/visionlab/']:
+        with opener.open(prefix + path, timeout=20) as response:
+            assert response.url == BASE + path and response.status == 200

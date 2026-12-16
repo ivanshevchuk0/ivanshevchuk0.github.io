@@ -1,6 +1,6 @@
 # Ivan Shevchuk
 
-[Personal website](https://ivanshevchuk0.github.io/) · Computer Science at AGH University of Krakow · Kraków, Poland
+[Personal website](https://ivanshevchuk.dev/) · Computer Science at AGH University of Krakow · Kraków, Poland
 
 Static Astro site. Case studies and articles live in `src/content/`. The profile links live in `src/identity.ts`. Preserve existing slugs and the person identifier when updating the site.
 
@@ -12,7 +12,7 @@ GitHub Actions tests pull requests and site branches and uploads a seven-day pre
 
 ## Reporting examples
 
-The earlier reporting portfolio remains at [/services.html](https://ivanshevchuk0.github.io/services.html) with the original [interactive example](https://ivanshevchuk0.github.io/work/). The contact form prepares a local mail draft.
+The earlier reporting portfolio remains at [/services.html](https://ivanshevchuk.dev/services.html) with the original [interactive example](https://ivanshevchuk.dev/work/). The contact form prepares a local mail draft.
 
 ## Personal reporting automation
 
