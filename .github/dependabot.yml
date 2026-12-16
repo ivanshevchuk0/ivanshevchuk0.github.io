@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Astro check 0.9 accepts TypeScript 5 and 6.
+    ignore:
+      - dependency-name: typescript
+        versions: [">=7"]
     groups:
       tooling:
         patterns: ["*"]

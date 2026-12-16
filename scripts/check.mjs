@@ -8,6 +8,7 @@ copyFileSync(sample+'/report.html','dist/'+sample+'/report.html')
 const read=path=>readFileSync('dist'+path,'utf8')
 const file=path=>path.endsWith('/')?path+'index.html':path
 const urls=load(read('/sitemap-0.xml'),{xml:true})('loc').toArray().map(e=>e.children[0].data)
+for(const theme of ["dark","light"])assert(read("/field-"+theme+".svg").includes("<polygon"))
 const titles=new Set(),descriptions=new Set()
 for(const url of urls){
   const path=new URL(url).pathname
