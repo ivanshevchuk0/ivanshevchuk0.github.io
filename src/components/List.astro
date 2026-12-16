@@ -1,0 +1,9 @@
+---
+import {getCollection} from 'astro:content'
+interface Props {kind:'projects'|'writing';limit?:number}
+const {kind,limit}=Astro.props
+const items=(await getCollection(kind)).sort((a,b)=>a.data.order-b.data.order).slice(0,limit)
+---
+{items.map(({id,data},i)=><a class="row" href={'/'+kind+'/'+id+'/'}>
+<span class="micro num">0{i+1}</span><div><h3>{data.title}</h3><p>{data.description}</p></div><span class="micro stack">{data.label}</span><span class="arrow" aria-hidden="true">↗</span>
+</a>)}

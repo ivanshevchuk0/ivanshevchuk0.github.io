@@ -1,0 +1,26 @@
+---
+import Layout from '../../components/Layout.astro'
+import {getCollection,render} from 'astro:content'
+import {Image} from 'astro:assets'
+import demo from '../../assets/visionlab-segmentation.jpg'
+export async function getStaticPaths(){
+  return (await Promise.all([getCollection('projects'),getCollection('writing')])).flat().map(entry=>({params:{collection:entry.collection,id:entry.id},props:{entry}}))
+}
+const {entry}=Astro.props
+const {Content}=await render(entry)
+const {title,description,label}=entry.data
+const project='repo' in entry.data?entry.data:undefined
+const date='date' in entry.data?entry.data.date:undefined
+const section=project?'Projects':'Writing'
+const max=Math.max(...(project?.chart||[]).flatMap(([,a,b])=>[a,b]))
+---
+<Layout {title} {description} {section} {date} repo={project?.repo}>
+<article><h1>{title}</h1><p class="lead">{description}</p>
+<div class="byline micro"><a href="/about/">Ivan Shevchuk</a> / {label} {date&&<time datetime={date}>{date}</time>}{project&&<a href={project.repo}>Repository ↗</a>}</div>
+{project?.chart&&<figure class="chart">
+<div class="legend">{project.legend?.map(name=><span>{name}</span>)}</div>
+{project.chart.map(([name,a,b])=><div class="bars"><span>{name}</span><div>{[a,b].map(v=><div><i style={'width:'+v/max*100+'%'}></i><b>{v.toFixed(2)}</b></div>)}</div></div>)}
+<figcaption>{project.caption}</figcaption></figure>}
+<div class="prose"><Content/></div>
+{entry.id==='visionlab'&&<figure><Image src={demo} widths={[360,720,1080,1440]} sizes="(max-width: 800px) 90vw, 720px" alt="Webcam input, red hue mask, cleaned mask and resulting gray composite in VisionLab"/><figcaption>Offline replay with a gray background. The mask misses parts of the shirt.</figcaption></figure>}
+<a class="more" href={'/'+entry.collection+'/'}>← All {entry.collection}</a></article></Layout>

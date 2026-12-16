@@ -1,0 +1,16 @@
+---
+import Layout from '../components/Layout.astro'
+import Field from '../components/Field.astro'
+import List from '../components/List.astro'
+import {github,linkedin} from '../identity'
+---
+<Layout title="Ivan Shevchuk — Computer Science at AGH University of Krakow" description="Ivan Shevchuk is a Computer Science BEng student in Kraków, Poland. Explore his systems experiments, backend engineering projects and writing on performance.">
+<section class="hero"><div>
+<div class="micro location"><i></i>Kraków, Poland</div>
+<h1>Ivan<br/>Shevchuk<span>.</span></h1>
+<p>Computer Science student at <a href="/about/">AGH University of Krakow</a>. I build software and study how algorithms perform on real machines.</p>
+<div class="links"><a href={github}>GitHub ↗</a><a href={linkedin}>LinkedIn ↗</a><a href="/about/">About me →</a></div>
+</div><Field/></section>
+<section id="work"><div class="heading"><h2>Selected projects</h2><a href="/projects/">All projects →</a></div><List kind="projects" limit={2}/></section>
+<section><div class="heading"><h2>Writing</h2><a href="/writing/">All writing →</a></div><List kind="writing"/></section>
+</Layout>

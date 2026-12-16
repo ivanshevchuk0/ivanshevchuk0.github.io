@@ -1,4 +1,4 @@
-# Pages deployment currently does not run these regression suites.
+# Independent tests for the reporting examples.
 name: Python example tests
 on:
   push:

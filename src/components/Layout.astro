@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/inter/index.css'
+import '@fontsource/ibm-plex-mono/latin-400.css'
+import '../style.css'
+import {getImage} from 'astro:assets'
+import face from '../assets/ivan-shevchuk-krakow.jpg'
+import {github,linkedin} from '../identity'
+interface Props {title:string;description:string;section?:string;date?:string;repo?:string;missing?:boolean}
+const {title,description,section,date,repo,missing}=Astro.props
+const absolute=(path:string)=>new URL(path,Astro.site).href
+const home=absolute('/'), page=absolute(Astro.url.pathname), person={'@id':home+'#ivan'}, website={'@id':home+'#site'}
+const photo=absolute((await getImage({src:face,format:'webp',width:339})).src)
+const nav=['Projects','Writing','Research','About']
+const current=Astro.url.pathname.split('/')[1]
+const crumbs=[['Home','/'],...(section?[[section,'/'+current+'/']]:[]),[title,Astro.url.pathname]]
+const profile=page===home||current==='about'
+const main=date||repo?{'@id':page+'#content'}:profile?person:undefined
+const fullTitle=page===home?title:title+' — Ivan Shevchuk'
+const graph=[
+  {...person,'@type':'Person',name:'Ivan Shevchuk',alternateName:['Іван Шевчук','Иван Шевчук'],url:home,image:photo,sameAs:[github,linkedin],
+  homeLocation:{'@type':'City',name:'Kraków',containedInPlace:{'@type':'Country',name:'Poland'}},
+  affiliation:{'@type':'CollegeOrUniversity',name:'AGH University of Krakow',url:'https://www.agh.edu.pl/en/'},
+  knowsAbout:['Software engineering','Algorithms','Computer systems','Backend engineering','Computer vision']},
+  {...website,'@type':'WebSite',url:home,name:'Ivan Shevchuk',author:person,inLanguage:'en'},
+  {'@type':profile?'ProfilePage':'WebPage','@id':page+'#page',url:page,name:fullTitle,description,isPartOf:website,mainEntity:main,author:person,inLanguage:'en'},
+  ...(date||repo?[{...main,'@type':date?'Article':'TechArticle',headline:title,description,url:page,author:person,datePublished:date,image:absolute('/ivan-shevchuk.png'),mainEntityOfPage:{'@id':page+'#page'},about:repo?{'@type':'SoftwareSourceCode',codeRepository:repo,name:title}:undefined}]:[]),
+  ...(page!==home?[{'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(url)}))}]:[])
+]
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"/>
+<title>{fullTitle}</title><meta name="description" content={description}/>
+{missing?<meta name="robots" content="noindex"/>:<link rel="canonical" href={page}/>}
+<link rel="icon" href="/mark.svg" type="image/svg+xml"/>
+<meta property="og:title" content={fullTitle}/><meta property="og:description" content={description}/>
+<meta property="og:url" content={page}/><meta property="og:type" content={section?'article':'website'}/>
+<meta property="og:image" content={absolute('/ivan-shevchuk.png')}/><meta property="og:image:alt" content="Ivan Shevchuk · Computer Science at AGH University of Krakow"/>
+<meta name="twitter:card" content="summary_large_image"/>
+{!missing&&<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}/>}
+<script is:inline src="/theme.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt=""/>Ivan Shevchuk</a>
+<nav aria-label="Main">{nav.map(name=><a href={'/'+name.toLowerCase()+'/'} aria-current={current===name.toLowerCase()?'page':undefined}>{name}</a>)}</nav>
+<button id="theme" aria-label="Switch color theme" title="Switch color theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path fill="currentColor" d="M12 3.4a8.6 8.6 0 0 0 0 17.2z"/></svg></button></header>
+<main id="main">
+{current&&!missing&&<nav aria-label="Breadcrumb" class="micro crumbs">{crumbs.slice(0,-1).map(([name,url])=><><a href={url}>{name}</a> / </>)}<span aria-current="page">{section?repo?'Case study':'Article':title}</span></nav>}
+<slot/></main>
+<footer id="contact"><div><h2>Get in touch</h2><p>For internships, research or questions about my work, reach me on <a href={linkedin}>LinkedIn ↗</a>.</p></div>
+<div class="links"><a href={github}>GitHub ↗</a><a href="/work/">Reporting demos ↗</a><a id="services" href="/services.html">Services →</a><a href="#main">Back to top ↑</a></div></footer>
+</body></html>

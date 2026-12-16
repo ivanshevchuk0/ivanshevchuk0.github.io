@@ -1,0 +1,8 @@
+---
+import Layout from '../components/Layout.astro'
+---
+<Layout title="Research interests" description="Questions about parallel algorithms, computer systems and machine learning that Ivan Shevchuk is exploring through undergraduate engineering projects.">
+<article class="prose"><h1>Research interests</h1><p class="lead">How much of a speedup survives outside the part of the program we optimized?</p>
+<h2>Parallel algorithms</h2><p>In <a href="/projects/pthread-sort-scaling/">my sorting experiment</a>, splitting the same input into more pieces changes both the work per thread and the cost of the final merge. I’d like to separate those effects by holding the merge algorithm fixed and recording idle time per worker.</p>
+<h2>Computer vision and machine learning</h2><p>In <a href="/projects/visionlab/">VisionLab</a>, a fixed hue range can miss part of a shirt. I’d like to compare that baseline with a learned segmentation model on hand-labeled frames. I’d split by recording session so adjacent frames couldn’t leak into the test set, then report mask overlap and processing latency together.</p>
+<h2>Backend systems</h2><p>When an application checks a log before every request, how does latency grow with the log? A follow-up to <a href="/projects/sealdesk/">Sealdesk</a> could vary the number of records and measure verification time separately from request handling.</p></article></Layout>

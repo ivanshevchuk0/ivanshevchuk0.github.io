@@ -1,10 +1,18 @@
-# Ivan Shevchuk — Python automation and backend projects
+# Ivan Shevchuk
 
-**Junior Software Developer | Python Automation | Backend & API Development**
+[Personal website](https://ivanshevchuk0.github.io/) · Computer Science at AGH University of Krakow · Kraków, Poland
 
-[Portfolio](https://ivanshevchuk0.github.io/) · [Contact-free work example](https://ivanshevchuk0.github.io/work/)
+Static Astro site. Case studies and articles live in `src/content/`. The profile links live in `src/identity.ts`. Preserve existing slugs and the person identifier when updating the site.
 
-I build small Python reporting workflows, API integrations and backend fixes. I study Computer Science in English at AGH University of Kraków.
+## Local checks and releases
+
+Use the Node version in .nvmrc. Run `npm ci`, `npm run dev` for editing, then `npm run check`, `npm run build`, `npx playwright install chromium --only-shell` and `npm test`. Browser tests use Python 3 to serve dist on loopback. The build verifies local links, the sitemap, canonical URLs and identity markup. The CSS parser override pins the patched release until transitive dependencies catch up.
+
+GitHub Actions tests pull requests and site branches and uploads a seven-day preview with screenshots. To review, download and extract it, then run `python3 -m http.server --directory dist --bind 127.0.0.1`. Only main deploys to Pages. Revert a bad change on main and let the checks redeploy. For the pre-Astro site, restore revision 61d221b on a recovery branch and select its root in Pages settings. Run `python3 scripts/live.py` after deployment. GitHub Pages controls HTTP response headers and cache lifetimes. The _headers file is for a compatible static host.
+
+## Reporting examples
+
+The earlier reporting portfolio remains at [/services.html](https://ivanshevchuk0.github.io/services.html) with the original [interactive example](https://ivanshevchuk0.github.io/work/). The contact form prepares a local mail draft.
 
 ## Personal reporting automation
 
@@ -15,12 +23,6 @@ Owner-identifying business concepts, screenshots, third-party project names and 
 ## Work enquiries
 
 Start with an expected result and a public URL or redacted failing example. Please omit credentials and private customer data. Communication is asynchronous and in written English; scope, price and timing require confirmation before starting. AI-assisted development is used with verification.
-
-## Run and deploy
-
-Static HTML/CSS/JavaScript. Run locally with python3 -m http.server 8874 --bind 127.0.0.1. GitHub Pages publishes main at repository root; root-relative links assume this user-site domain.
-
-The contact form prepares a mailto draft and sends nothing itself. No testimonials, paid customers, income or production certification are claimed. GitHub Pages does not apply the optional _headers file.
 
 ## Export reconciliation preflight
 

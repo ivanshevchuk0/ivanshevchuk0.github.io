@@ -1,0 +1,8 @@
+---
+import Layout from '../components/Layout.astro'
+import List from '../components/List.astro'
+export function getStaticPaths(){return (['projects','writing'] as const).map(kind=>({params:{collection:kind},props:{kind}}))}
+const {kind}=Astro.props
+const [title,description]=kind==='projects'?['Projects','Engineering case studies in parallel sorting, computer vision and API design, with source code, correctness checks and measurements.']:['Writing','Technical notes by Ivan Shevchuk on benchmarking, testing algorithms and interpreting performance results.']
+---
+<Layout {title} {description}><h1>{title}</h1><List {kind}/></Layout>

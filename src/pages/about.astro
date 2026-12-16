@@ -1,0 +1,15 @@
+---
+import Layout from '../components/Layout.astro'
+import {Image} from 'astro:assets'
+import portrait from '../assets/ivan-shevchuk-krakow.jpg'
+import {github,linkedin} from '../identity'
+---
+<Layout title="About Ivan Shevchuk" description="Ivan Shevchuk (Іван Шевчук, Иван Шевчук) is a Ukrainian Computer Science student at AGH University of Krakow interested in backend engineering and computer systems.">
+<div class="bio" id="about"><div class="prose"><h1>About me</h1>
+<p class="lead">I’m Ivan Shevchuk, a Ukrainian Computer Science student based in Kraków, Poland.</p>
+<p>My name is <span lang="uk">Іван Шевчук</span> in Ukrainian and <span lang="ru">Иван Шевчук</span> in Russian. I publish code as <a href={github}>ivanshevchuk0</a>.</p>
+<h2>Education</h2><p>I’m studying for a BEng in Computer Science at <a href="https://www.agh.edu.pl/en/">AGH University of Krakow</a>. I’m learning Java, object-oriented design and SQL, with a focus on backend software engineering.</p>
+<h2>Project experience</h2><p>At HackYeah I worked with a team on <a href="/projects/sealdesk/">Sealdesk</a>, a gateway for AI tools. My contribution focused on the checks that run before a tool call.</p>
+<p>In my own experiments, I’ve compared <a href="/projects/pthread-sort-scaling/">two ways to merge sorted arrays</a> and tested whether <a href="/projects/visionlab/">blending fewer pixels</a> changes the resulting image. Those projects shape my <a href="/research/">research interests</a>.</p>
+<p>I’m interested in software engineering internships, especially in backend and systems. <a href={linkedin}>Contact me on LinkedIn ↗</a></p></div>
+<Image src={portrait} widths={[180,270,339]} sizes="(max-width:700px) 180px, 270px" loading="eager" alt="Ivan Shevchuk, Computer Science student at AGH University of Krakow"/></div></Layout>
