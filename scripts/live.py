@@ -66,7 +66,9 @@ from urllib.request import HTTPRedirectHandler, build_opener
 
 class PermanentRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        if code not in (301, 308) or not newurl.startswith(BASE):
+        # GitHub's legacy redirect can pass through the custom domain's HTTP
+        # endpoint. The caller still requires the exact HTTPS destination.
+        if code not in (301, 308) or not newurl.startswith((BASE, 'http://ivanshevchuk.dev/')):
             raise RuntimeError(f'Unexpected redirect from {req.full_url} to {newurl} ({code})')
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
@@ -74,4 +76,7 @@ opener = build_opener(PermanentRedirects())
 for prefix in ['https://ivanshevchuk0.github.io/', 'https://www.ivanshevchuk.dev/', 'http://ivanshevchuk.dev/']:
     for path in ['', 'projects/visionlab/']:
         with opener.open(prefix + path, timeout=20) as response:
-            assert response.url == BASE + path and response.status == 200
+            assert response.url == BASE + path and response.status == 200, (
+                f'{prefix + path} ended at {response.url} ({response.status})'
+            )
+            print('Permanent redirect', prefix + path, '→', response.url)
