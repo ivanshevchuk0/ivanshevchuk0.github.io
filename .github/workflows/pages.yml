@@ -40,6 +40,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     concurrency: pages
@@ -47,5 +48,16 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: snapshot
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 scripts/indexnow.py before "$RUNNER_TEMP/pages.json"
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Notify IndexNow of changed production URLs
+        if: success() && steps.snapshot.outcome == 'success'
+        timeout-minutes: 4
+        run: python3 scripts/indexnow.py after "$RUNNER_TEMP/pages.json"

@@ -17,12 +17,12 @@ const profile=page===home||current==='about'
 const main=date||repo?{'@id':page+'#content'}:profile?person:undefined
 const fullTitle=page===home?title:title+' — Ivan Shevchuk'
 const graph=[
-  {...person,'@type':'Person',name:'Ivan Shevchuk',alternateName:['Іван Шевчук','Иван Шевчук'],url:home,image:photo,sameAs:[github,linkedin],
+  {...person,'@type':'Person',name:'Ivan Shevchuk',alternateName:['Іван Шевчук','Иван Шевчук'],identifier:"ivanshevchuk0",url:home,image:photo,sameAs:[github,linkedin],
   homeLocation:{'@type':'City',name:'Kraków',containedInPlace:{'@type':'Country',name:'Poland'}},
   affiliation:{'@type':'CollegeOrUniversity',name:'AGH University of Krakow',url:'https://www.agh.edu.pl/en/'},
-  knowsAbout:['Software engineering','Algorithms','Computer systems','Backend engineering','Computer vision']},
+  knowsAbout:['Computer science','Parallel sorting','Software engineering','Algorithms','Computer systems','Backend engineering','Computer vision']},
   {...website,'@type':'WebSite',url:home,name:'Ivan Shevchuk',author:person,inLanguage:'en'},
-  {'@type':profile?'ProfilePage':'WebPage','@id':page+'#page',url:page,name:fullTitle,description,isPartOf:website,mainEntity:main,author:person,inLanguage:'en'},
+  {'@type':profile?'ProfilePage':'WebPage','@id':page+'#page',url:page,name:fullTitle,description,isPartOf:website,mainEntity:main,primaryImageOfPage:current==='about'?{'@type':'ImageObject',contentUrl:photo,caption:'Ivan Shevchuk, Computer Science student at AGH University of Krakow',representativeOfPage:true,about:person}:undefined,author:person,inLanguage:'en'},
   ...(date||repo?[{...main,'@type':date?'Article':'TechArticle',headline:title,description,url:page,author:person,datePublished:date,image:absolute('/ivan-shevchuk.png'),mainEntityOfPage:{'@id':page+'#page'},about:repo?{'@type':'SoftwareSourceCode',codeRepository:repo,name:title}:undefined}]:[]),
   ...(page!==home?[{'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(url)}))}]:[])
 ]

@@ -35,6 +35,12 @@ for(const url of urls){
   const person=node('Person')
   assert.equal(person['@id'],'https://ivanshevchuk0.github.io/#ivan')
   assert.equal(person.url,base)
+  assert.equal(person.identifier,'ivanshevchuk0')
+  if(path==='/'||path==='/about/')assert.equal(node('ProfilePage').mainEntity['@id'],person['@id'])
+  if(path==='/about/'){
+    assert.equal(node('ProfilePage').primaryImageOfPage.contentUrl,person.image)
+    assert.equal(new URL($('.bio img').attr('src'),base).href,person.image)
+  }
   assert.equal(node('WebSite').url,base)
   assert.deepEqual(person.alternateName,['Іван Шевчук','Иван Шевчук'])
   assert.deepEqual(person.sameAs,['https://github.com/ivanshevchuk0','https://www.linkedin.com/in/ivan-shevchuk-7b3484342/'])
