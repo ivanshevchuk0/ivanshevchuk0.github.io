@@ -28,4 +28,36 @@ document.addEventListener('DOMContentLoaded', () => {
       show()
     }
   }
+  const controls = chart.querySelector('.workers')
+  if (!controls) return
+  const times = JSON.parse(controls.dataset.times)
+  const rows = [...chart.querySelectorAll('.bars')]
+  const caption = chart.querySelector('figcaption')
+  const original = caption.textContent
+  controls.hidden = false
+  for (const choice of controls.querySelectorAll('button')) {
+    choice.onclick = () => {
+      const workers = choice.textContent
+      const pairs = times[workers]
+      const max = Math.max(...pairs.flat())
+      controls.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false')
+      choice.setAttribute('aria-pressed','true')
+      caption.textContent = original.replace('16 workers',workers==='1'?'1 worker':workers+' workers')
+      rows.forEach((row,i) => {
+        const [a,b] = pairs[i]
+        const button = row.querySelector('button')
+        const delta = 'Heap · '+Math.abs(a-b).toFixed(2)+' ms '+(b>a?'slower':'faster')+' ('+Math.abs(100-b/a*100).toFixed(1)+'%)'
+        row.querySelector('.delta').textContent = button.textContent+' · '+delta
+        button.setAttribute('aria-label',button.textContent+' · Scan '+a.toFixed(2)+' ms, Min-heap '+b.toFixed(2)+' ms. '+delta)
+        row.querySelectorAll('i').forEach((bar,j) => {
+          bar.style.width = pairs[i][j]/max*100+'%'
+          bar.nextElementSibling.textContent = pairs[i][j].toFixed(2)
+        })
+      })
+      const fastest = Math.min(...pairs.flat())
+      const best = pairs.findIndex(pair=>pair.includes(fastest))
+      show()
+      if (!pinned) output.textContent = 'Fastest · '+rows[best].querySelector('button').textContent+' partitions · '+fastest.toFixed(2)+' ms'
+    }
+  }
 })

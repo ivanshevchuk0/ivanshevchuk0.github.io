@@ -5,5 +5,7 @@ import {drawField} from '../field'
 <div aria-hidden="true" set:html={drawField('var(--ink)','var(--paper)','var(--red)')}></div>
 <figcaption class="micro"><span>Fig. 01</span> &nbsp; / &nbsp; Scalar field
 <button hidden aria-label="Pause scalar field animation">Ⅱ</button></figcaption>
+<button class="launch micro" hidden>Pick a point to climb ↗</button>
+<output class="micro"></output>
 </figure>
-<script src="/field.js" is:inline defer></script>
+<script>import '../animate.js'</script>
