@@ -1,2 +1,9 @@
-<figure class="field"><div aria-hidden="true"></div>
-<figcaption class="micro"><span>Fig. 01</span> &nbsp; / &nbsp; Scalar field</figcaption></figure>
+---
+import {drawField} from '../field'
+---
+<figure class="field">
+<div aria-hidden="true" set:html={drawField('var(--ink)','var(--paper)','var(--red)')}></div>
+<figcaption class="micro"><span>Fig. 01</span> &nbsp; / &nbsp; Scalar field
+<button hidden aria-label="Pause scalar field animation">Ⅱ</button></figcaption>
+</figure>
+<script src="/field.js" is:inline defer></script>

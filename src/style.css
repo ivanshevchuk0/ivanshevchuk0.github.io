@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
-:root{--surface:url('/field-light.svg');--paper:#f9f9f6;--ink:#191a19;--muted:#575956;--line:#d3d4d0;--red:#f1421c;--accent:#bb300e;color-scheme:light}
-:root[data-theme=dark]{--surface:url('/field-dark.svg');--paper:#181918;--ink:#f7f6f1;--muted:#bcbdb8;--line:#464744;--red:#ff613f;--accent:#ff8266;color-scheme:dark}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--surface:url('/field-dark.svg');--paper:#181918;--ink:#f7f6f1;--muted:#bcbdb8;--line:#464744;--red:#ff613f;--accent:#ff8266;color-scheme:dark}}
+:root{--paper:#f9f9f6;--ink:#191a19;--muted:#575956;--line:#d3d4d0;--red:#f1421c;--accent:#bb300e;color-scheme:light}
+:root[data-theme=dark]{--paper:#181918;--ink:#f7f6f1;--muted:#bcbdb8;--line:#464744;--red:#ff613f;--accent:#ff8266;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#181918;--ink:#f7f6f1;--muted:#bcbdb8;--line:#464744;--red:#ff613f;--accent:#ff8266;color-scheme:dark}}
 body{margin:auto;width:min(87%,1240px);background:var(--paper);color:var(--ink);font:16px/1.55 'Inter Variable',Arial,sans-serif;letter-spacing:-.02em}
 a{color:inherit;text-decoration:none;text-underline-offset:.2em}
 a:hover,button:hover,.row:hover h3{color:var(--accent)}
@@ -24,7 +24,7 @@ h2{font-size:clamp(30px,3vw,42px)}h3{font-size:clamp(24px,2.1vw,32px)}
 .micro{font:400 12px/1.55 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.065em;color:var(--muted)}
 .location{display:flex;align-items:center;gap:10px}
 .location i{width:8px;height:8px;background:var(--red);border-radius:50%}
-.field{position:relative;margin:0 -3% 0 -2%}.field div{width:100%;aspect-ratio:600/455;background:var(--surface) center / contain no-repeat}.field figcaption{text-align:center;font-size:11px}.field span,.num{color:var(--accent)}
+.field{position:relative;margin:0 -3% 0 -2%}.field div{width:100%;aspect-ratio:600/455;}.field figcaption{text-align:center;font-size:11px}.field span,.num{color:var(--accent)}
 .heading,footer{border-top:1.5px solid var(--ink);justify-content:space-between;padding:34px 0}
 .heading a,.more{font-weight:530;font-size:15px}
 .row{display:grid;grid-template-columns:7% 1fr auto 7%;align-items:center;border-top:1px solid var(--line);padding:32px 0;gap:10px;color:var(--ink)}
@@ -49,3 +49,47 @@ figcaption{font-size:14px;color:var(--muted);margin-top:15px}
 @media(max-width:700px){header{height:auto;flex-wrap:wrap;padding:16px 0 12px;gap:12px}header nav{order:3;justify-content:space-between;width:100%;font-size:14px;gap:5px}header nav a{padding:6px 0}.brand{font-size:18px}.brand img{width:30px}
 .hero,.bio{display:flex;flex-direction:column;align-items:start;gap:35px}.hero{padding:45px 0 36px}.hero h1{font-size:17vw;margin:22px 0 24px}.field{width:min(96%,410px);margin:auto}.field figcaption{margin-top:0}.hero p{max-width:27em}.links{gap:20px;font-size:14px;margin-top:22px}.heading{padding:24px 0}.heading a{font-size:13px}.heading h2{font-size:clamp(22px,6.5vw,30px)}.row{padding:24px 0;grid-template-columns:22px 1fr auto}.row p{font-size:15px}.arrow{font-size:21px;align-self:start}.num{align-self:start;padding-top:5px}.micro{font-size:11px}.bio img{width:180px;order:-1}.crumbs{padding:26px 0 34px}.prose{font-size:17px}.bars,.legend{font-size:12px;gap:12px}.bars{grid-template-columns:46px 1fr}.byline :last-child{margin-left:0}footer{gap:6px}.prose h2{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.arrow{transition:none}}
+
+/* Motion is opt-in. The full figure and measurements are the initial HTML. */
+.field svg{display:block;width:100%;height:auto}
+.field figcaption{position:relative}
+.field button{position:absolute;left:calc(50% + 93px);top:50%;transform:translateY(-50%);margin:0;width:36px;height:36px;color:var(--muted);font:14px monospace}
+.field button:hover{color:var(--accent)}
+[hidden]{display:none}
+.bars button{font:inherit;justify-self:start;margin:0;padding:6px 0;text-decoration:underline dotted;text-underline-offset:5px}
+.chart{position:relative}
+.bars button:after{content:'';position:absolute;inset:0}
+.bars{position:relative}
+.delta{display:none}
+.chart output{display:block;font:13px/1.6 'IBM Plex Mono',monospace;color:var(--accent);min-height:1.6em}
+.bars:is(:focus-within,:hover) button,.bars [aria-pressed=true]{color:var(--accent)}
+@media(max-width:500px){.chart output{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(root){animation-duration:180ms}
+  :root{--ease:cubic-bezier(.2,.72,.24,1)}
+  @keyframes arrive{from{transform:translateY(7px)}}
+  @keyframes mesh{from{opacity:.15}}
+  @keyframes trace{from{stroke-dashoffset:-1}}
+  @keyframes drift{to{transform:translateY(-3px) rotate(.3deg)}}
+  @keyframes measure{from{transform:scaleX(0)}}
+  .ready .slice{animation:mesh 350ms ease-out backwards}
+  .ready .trace{stroke-dasharray:1;animation:trace 1.5s .35s var(--ease) backwards}
+  .ready svg{animation:drift 6s ease-in-out infinite alternate}
+  .ready:not(.running) :is(svg,.slice,.trace){animation-play-state:paused}
+  h1,.hero p,.hero .links{animation:arrive .52s var(--ease) backwards}
+  .hero p{animation-delay:60ms}.hero .links{animation-delay:110ms}
+  body{transition:background-color .22s,color .22s}
+  #theme svg,.arrow,.row h3,a{transition:transform .28s var(--ease),color .18s}
+  #theme:hover svg{transform:rotate(30deg)}
+  .row:is(:hover,:focus-visible) h3{transform:translateX(4px)}
+  header nav a,.links a,.more{position:relative}
+  :is(header nav,.links) a:after,.more:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+  :is(header nav,.links) a:is(:hover,:focus-visible,[aria-current]):after,.more:hover:after{transform:scaleX(1)}
+  .bars i{transform-origin:left;animation:measure .65s var(--ease) backwards}
+  .bars div+div i{animation-delay:90ms}
+  @supports(animation-timeline:view()){
+    .row,.prose h2{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    .bars i{animation-timeline:view();animation-range:entry 0% cover 18%}
+  }
+}

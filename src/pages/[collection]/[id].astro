@@ -19,8 +19,15 @@ const max=Math.max(...(project?.chart||[]).flatMap(([,a,b])=>[a,b]))
 <div class="byline micro"><a href="/about/">Ivan Shevchuk</a> / {label} {date&&<time datetime={date}>{date}</time>}{project&&<a href={project.repo}>Repository ↗</a>}</div>
 {project?.chart&&<figure class="chart">
 <div class="legend">{project.legend?.map(name=><span>{name}</span>)}</div>
-{project.chart.map(([name,a,b])=><div class="bars"><span>{name}</span><div>{[a,b].map(v=><div><i style={'width:'+v/max*100+'%'}></i><b>{v.toFixed(2)}</b></div>)}</div></div>)}
-<figcaption>{project.caption}</figcaption></figure>}
+{project.chart.map(([name,a,b])=>{
+  const delta = ((1-b/a)*100).toFixed(1)+'% less time · '+(a-b).toFixed(2)+' ms saved'
+  return <div class="bars">
+    <button type="button" aria-pressed="false" aria-label={name+' · '+project.legend?.[0]+' '+a.toFixed(2)+' ms, '+project.legend?.[1]+' '+b.toFixed(2)+' ms. '+delta}>{name}</button>
+    <div>{[a,b].map(v=><div><i style={'width:'+v/max*100+'%'}></i><b>{v.toFixed(2)}</b></div>)}</div>
+    <span class="delta" aria-hidden="true">{name} · {delta}</span>
+  </div>
+})}
+<output>Compare a row</output><figcaption>{project.caption}</figcaption></figure>}
 <div class="prose"><Content/></div>
 {entry.id==='visionlab'&&<figure><Image src={demo} widths={[360,720,1080,1440]} sizes="(max-width: 800px) 90vw, 720px" alt="Webcam input, red hue mask, cleaned mask and resulting gray composite in VisionLab"/><figcaption>Offline replay with a gray background. The mask misses parts of the shirt.</figcaption></figure>}
 <a class="more" href={'/'+entry.collection+'/'}>← All {entry.collection}</a></article></Layout>
