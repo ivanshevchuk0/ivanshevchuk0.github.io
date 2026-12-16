@@ -17,10 +17,12 @@ export function drawField(ink:string,paper:string,red:string){
   const rows=points.slice(1).map((row,i)=>{
     const polygon=[...points[i],...row.toReversed()].map(xy).join(' ')
     const lines=row.map((p,j)=>'M'+xy(points[i][j])+'L'+xy(p)).join('')
-    return `<polygon fill="${paper}" points="${polygon}"/><path d="${lines}"/>`
+    return `<polygon fill="${paper}" points="${polygon}"/><path d="${lines}"/>${ink.startsWith('var(') ? '<g class="contours" stroke="var(--red)" stroke-linecap="round"></g>' : ''}`
   })
   const bands = rows.map((row,i) => (i%4===0 ? '<g class="slice">' : '') + row + (i%4===3 ? '</g>' : ''))
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 455" fill="none" stroke="${ink}">
+  // The drawing and the isolines use the same height samples, before projection.
+  const heights=ink.startsWith('var(') ? 'data-heights="'+points.flat().map(p=>Math.round(p[2]*10)).join(',')+'"' : ''
+  return `<svg ${heights} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 455" fill="none" stroke="${ink}">
 <g opacity=".5" stroke-dasharray="3 5"><path d="M25 260 316 406 582 266M316 406v-72M25 260V112M582 266V117"/><path d="M${peak}V6 M${peak}H539"/></g>
 <g stroke-width="1.05" stroke-linejoin="round">${bands.join('')}</g>
 <path class="trace" pathLength="1" stroke="${red}" stroke-width="3" d="M${section.map(xy).join('L')}"/>

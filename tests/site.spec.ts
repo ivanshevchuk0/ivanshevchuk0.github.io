@@ -87,3 +87,20 @@ test('mask geometry and filtering',async({page},info)=>{
   await lab.locator('canvas').click()
   await expect(lab.locator('dd').first()).toHaveText('9')
 })
+
+test('elevation contours track the pointer and respect reduced motion',async({page},info)=>{
+  await page.goto('/')
+  const field=page.locator('.field')
+  await expect(field).toHaveClass(/running/)
+  const svg=field.locator('svg')
+  await expect(field.locator("circle")).toHaveAttribute("cy","37")
+  await expect.poll(()=>field.locator(".contours path[d]").count()).toBeGreaterThan(0)
+  const box=(await svg.boundingBox())!
+  await page.mouse.move(box.x+box.width*.5,box.y+box.height*.62)
+  const lines=field.locator('.contours path[d]')
+  await expect.poll(()=>lines.count()).toBeGreaterThan(10)
+  await expect.poll(()=>lines.count()).toBeGreaterThan(95)
+  await field.screenshot({path:info.outputPath('contours.png')})
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await expect(lines).toHaveCount(0)
+})
