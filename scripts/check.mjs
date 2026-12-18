@@ -42,7 +42,7 @@ for(const url of urls){
     assert.equal(new URL($('.bio img').attr('src'),base).href,person.image)
   }
   assert.equal(node('WebSite').url,base)
-  assert.deepEqual(person.alternateName,['Іван Шевчук','Иван Шевчук'])
+  assert.deepEqual(person.alternateName,['Іван Шевчук'])
   assert.deepEqual(person.sameAs,['https://github.com/ivanshevchuk0','https://www.linkedin.com/in/ivan-shevchuk-7b3484342/'])
   assert(!JSON.stringify(graph).replaceAll(person['@id'],'').includes('https://ivanshevchuk0.github.io/'))
   assert(existsSync('dist'+new URL(person.image).pathname))

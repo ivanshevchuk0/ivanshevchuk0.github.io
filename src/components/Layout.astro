@@ -17,7 +17,7 @@ const profile=page===home||current==='about'
 const main=date||repo?{'@id':page+'#content'}:profile?person:undefined
 const fullTitle=page===home?title:title+' — Ivan Shevchuk'
 const graph=[
-  {...person,'@type':'Person',name:'Ivan Shevchuk',alternateName:['Іван Шевчук','Иван Шевчук'],identifier:"ivanshevchuk0",url:home,image:photo,sameAs:[github,linkedin],
+  {...person,'@type':'Person',name:'Ivan Shevchuk',alternateName:['Іван Шевчук'],identifier:"ivanshevchuk0",url:home,image:photo,sameAs:[github,linkedin],
   homeLocation:{'@type':'City',name:'Kraków',containedInPlace:{'@type':'Country',name:'Poland'}},
   affiliation:{'@type':'CollegeOrUniversity',name:'AGH University of Krakow',url:'https://www.agh.edu.pl/en/'},
   knowsAbout:['Computer science','Parallel sorting','Software engineering','Algorithms','Computer systems','Backend engineering','Computer vision']},
