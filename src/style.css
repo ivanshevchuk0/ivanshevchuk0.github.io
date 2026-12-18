@@ -52,8 +52,13 @@ figcaption{font-size:14px;color:var(--muted);margin-top:15px}
 
 /* Motion is opt-in. The full figure and measurements are the initial HTML. */
 .field svg{display:block;width:100%;height:auto}
-.field figcaption{position:relative}
-.field figcaption button{position:absolute;left:calc(50% + 93px);top:50%;transform:translateY(-50%);margin:0;width:36px;height:36px;color:var(--muted);font:14px monospace}
+.field figcaption{display:flex;align-items:center;justify-content:center;min-height:36px}
+.field button{margin:0;height:36px;color:var(--muted);font:inherit}
+.field .pause{width:32px;font:14px monospace}
+.field .mode{display:flex;gap:3px;align-items:center;margin-left:12px;padding:0 6px;letter-spacing:inherit}
+.field .mode[hidden]{display:none}
+.field .mode:before{content:"[ "} .field .mode:after{content:" ]"}
+.field .mode[aria-pressed=true]{color:var(--accent)}
 .field button:hover{color:var(--accent)}
 [hidden]{display:none}
 .bars button{font:inherit;justify-self:start;margin:0;padding:6px 0;text-decoration:underline dotted;text-underline-offset:5px}

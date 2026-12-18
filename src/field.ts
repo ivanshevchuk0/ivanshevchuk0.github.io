@@ -1,3 +1,34 @@
+// Rasterize the projected cells back to front, just like the wireframe.
+// Each character shades a patch according to its slope and elevation.
+function asciiField(points:number[][][]){
+  const ramp='.:;+-=ox%#@'
+  const grid=Array.from({length:45},()=>Array<string>(100).fill(' '))
+  for(let i=1;i<points.length;i++)for(let j=1;j<points.length;j++){
+    const a=points[i-1][j-1],b=points[i-1][j],c=points[i][j],d=points[i][j-1]
+    const dx=(b[2]-a[2]+c[2]-d[2])/18,dy=(d[2]-a[2]+c[2]-b[2])/18
+    const light=(dx-dy+.5)/Math.hypot(dx,dy,1)
+    const shade=Math.round(4.5-3*light+a[2]/65)
+    const glyph=ramp[Math.max(0,Math.min(ramp.length-1,shade))]
+    const corners=[a,b,c,d]
+    const ys=corners.map(v=>v[1])
+    for(let y=Math.ceil((Math.min(...ys)-5)/10)*10+5;y<Math.max(...ys);y+=10){
+      const cuts:number[]=[]
+      corners.forEach((v,k)=>{
+        const w=corners[(k+1)%4]
+        if((v[1]>y)!==(w[1]>y))cuts.push(v[0]+(w[0]-v[0])*(y-v[1])/(w[1]-v[1]))
+      })
+      for(let x=Math.ceil((Math.min(...cuts)-3)/6);6*x+3<Math.max(...cuts);x++)grid[(y-5)/10][x]=glyph
+    }
+  }
+  const lines=grid.map((row,i)=>{
+    const line=row.join(''),text=line.trim()
+    return text ? `<text x="${line.indexOf(text)*6}" y="${10*i+9}" textLength="${text.length*6}" lengthAdjust="spacingAndGlyphs">${text.replaceAll(' ','&#160;')}</text>` : ''
+  }).join('')
+  return `<defs><clipPath id="lens"><path/></clipPath></defs>
+<g class="ascii" display="none" stroke="none" fill="var(--ink)" font-family="monospace" font-size="10" letter-spacing="0" style="white-space:pre">
+<rect width="600" height="455" fill="var(--paper)"/>${lines}</g>`
+}
+
 export function drawField(ink:string,paper:string,red:string){
   const n=44
   const points=Array.from({length:n+1},(_,i)=>Array.from({length:n+1},(_,j)=>{
@@ -25,6 +56,7 @@ export function drawField(ink:string,paper:string,red:string){
   return `<svg ${heights} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 455" fill="none" stroke="${ink}">
 <g opacity=".5" stroke-dasharray="3 5"><path d="M25 260 316 406 582 266M316 406v-72M25 260V112M582 266V117"/><path d="M${peak}V6 M${peak}H539"/></g>
 <g stroke-width="1.05" stroke-linejoin="round">${bands.join('')}</g>
+${heights ? asciiField(points) : ''}
 <path class="trace" pathLength="1" stroke="${red}" stroke-width="3" d="M${section.map(xy).join('L')}"/>
 <path class="ascent" stroke="none" d="M${track}"/>
 <circle cx="${section[summit][0]}" cy="${section[summit][1]}" r="6" fill="${red}" stroke="none"/>

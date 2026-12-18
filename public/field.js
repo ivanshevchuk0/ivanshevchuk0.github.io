@@ -1,7 +1,7 @@
 {
   const field = document.querySelector('.field')
   const plane = field.querySelector('div')
-  const control = field.querySelector('button')
+  const control = field.querySelector('.pause')
   const track = field.querySelector('.ascent')
   const point = field.querySelector('circle')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -13,6 +13,44 @@
   // Intersect a moving horizontal plane with each grid strip. Keeping paths
   // inside the original paint order lets nearer slopes hide the far side.
   const svg = plane.querySelector('svg')
+  const mode = field.querySelector('.mode')
+  const ascii = svg.querySelector('.ascii')
+  const lens = svg.querySelector('#lens path')
+  let full = false, radius = 0, moved = -Infinity, cx = 0, cy = 0, mx = 0, my = 0
+  function resetLens(){
+    radius=0
+    moved=-Infinity
+    ascii.setAttribute('display',full?'inline':'none')
+    if(full) ascii.removeAttribute('clip-path')
+    else ascii.setAttribute('clip-path','url(#lens)')
+  }
+  mode.hidden=false
+  mode.onclick=()=>{
+    full=!full
+    mode.setAttribute('aria-pressed',String(full))
+    resetLens()
+  }
+  // Reveal whole rows of characters, with a stepped edge on the type grid.
+  function reveal(dt){
+    if(full || (!radius && moved===-Infinity))return false
+    const follow=1-Math.exp(-dt/52)
+    cx+=(mx-cx)*follow
+    cy+=(my-cy)*follow
+    const aim=elapsed-moved<260?108:0
+    radius+=(aim-radius)*(1-Math.exp(-dt/(aim?85:220)))
+    if(!aim && radius<3){resetLens();return false}
+    let path=''
+    for(let y=5;y<455;y+=10){
+      const width=Math.sqrt(radius**2-(y-cy)**2)
+      if(!(width>0))continue
+      const left=Math.round((cx-width)/6)*6,right=Math.round((cx+width)/6)*6
+      path+='M'+left+' '+(y-5)+'H'+right+'v10H'+left+'Z'
+    }
+    lens.setAttribute('d',path)
+    ascii.setAttribute('display','inline')
+    return true
+  }
+  resetLens()
   const rows = [...svg.querySelectorAll('polygon')]
   const strips = [...svg.querySelectorAll('.contours')]
   let terrain, timer, startTime, level = 232, target = null, sweep = false
@@ -97,6 +135,12 @@
   function scrub(e) {
     if(!field.classList.contains('running'))return
     const r=plane.getBoundingClientRect()
+    if(e.pointerType==='mouse' && !full){
+      mx=600*(e.clientX-r.left)/r.width
+      my=455*(e.clientY-r.top)/r.height
+      if(!radius){cx=mx;cy=my}
+      moved=elapsed
+    }
     target=Math.max(-48,Math.min(218,245-315*(e.clientY-r.top)/r.height))
     clearTimeout(timer)
     if(!frame)sync()
@@ -134,7 +178,8 @@
     x += (tx - x) * gain
     y += (ty - y) * gain
     plane.style.transform = 'perspective(1000px) rotateX('+y+'deg) rotateY('+x+'deg)'
-    frame = scan(dt) || elapsed < 2400 || Math.abs(tx-x)+Math.abs(ty-y) > .005 ? requestAnimationFrame(tick) : 0
+    const revealing = reveal(dt)
+    frame = scan(dt) || revealing || elapsed < 2400 || Math.abs(tx-x)+Math.abs(ty-y) > .005 ? requestAnimationFrame(tick) : 0
   }
   function sync() {
     cancelAnimationFrame(frame)
@@ -143,6 +188,7 @@
     const run = visible && !document.hidden && !paused && !reduced.matches
     field.classList.toggle('running', run)
     if(!run) {
+      resetLens()
       clearTimeout(timer)
       if(target!==null){
         target=null
