@@ -50,7 +50,10 @@ for url in urls:
     assert parser.canonical == url, url
     if url != BASE+'work/':
         person = next(obj for obj in parser.graph if obj['@type'] == 'Person')
-        assert person['@id'] == 'https://ivanshevchuk0.github.io/#ivan'
+        assert person['@id'] == BASE+'#ivan'
+        assert 'https://ivanshevchuk0.github.io/#ivan' in person['sameAs']
+        assert person['url'] == BASE
+        assert person['alternateName'] == ['Іван Шевчук']
         assert 'https://github.com/ivanshevchuk0' in person['sameAs']
         assert 'https://www.linkedin.com/in/ivan-shevchuk-7b3484342/' in person['sameAs']
     print('200', url)

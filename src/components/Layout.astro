@@ -8,7 +8,7 @@ import {github,linkedin} from '../identity'
 interface Props {title:string;description:string;section?:string;date?:string;repo?:string;missing?:boolean}
 const {title,description,section,date,repo,missing}=Astro.props
 const absolute=(path:string)=>new URL(path,Astro.site).href
-const home=absolute('/'), page=absolute(Astro.url.pathname), person={'@id':'https://ivanshevchuk0.github.io/#ivan'}, website={'@id':home+'#site'}
+const home=absolute('/'), page=absolute(Astro.url.pathname), person={'@id':home+'#ivan'}, website={'@id':home+'#site'}
 const photo=absolute((await getImage({src:face,format:'webp',width:339})).src)
 const nav=['Projects','Writing','Research','About']
 const current=Astro.url.pathname.split('/')[1]
@@ -17,7 +17,7 @@ const profile=page===home||current==='about'
 const main=date||repo?{'@id':page+'#content'}:profile?person:undefined
 const fullTitle=page===home?title:title+' — Ivan Shevchuk'
 const graph=[
-  {...person,'@type':'Person',name:'Ivan Shevchuk',alternateName:['Іван Шевчук'],identifier:"ivanshevchuk0",url:home,image:photo,sameAs:[github,linkedin],
+  {...person,'@type':'Person',name:'Ivan Shevchuk',alternateName:['Іван Шевчук'],identifier:"ivanshevchuk0",url:home,image:photo,sameAs:[github,linkedin,'https://ivanshevchuk0.github.io/#ivan'],
   homeLocation:{'@type':'City',name:'Kraków',containedInPlace:{'@type':'Country',name:'Poland'}},
   affiliation:{'@type':'CollegeOrUniversity',name:'AGH University of Krakow',url:'https://www.agh.edu.pl/en/'},
   knowsAbout:['Computer science','Parallel sorting','Software engineering','Algorithms','Computer systems','Backend engineering','Computer vision']},
