@@ -28,6 +28,8 @@ The [heap implementation](https://github.com/ivanshevchuk0/pthread-sort-scaling/
 
 The [harness](https://github.com/ivanshevchuk0/pthread-sort-scaling/blob/3c60bf9159952d373afa8995600dd098a18d7a84/benchmarks/merge_compare.c) runs one warm-up pair and seven measured pairs per setting. Each pair gets copies of the same input. The first algorithm alternates. Four splits, three worker counts and two algorithms produce [168 measured runs](https://github.com/ivanshevchuk0/pthread-sort-scaling/blob/3c60bf9159952d373afa8995600dd098a18d7a84/benchmarks/results/merge_comparison/samples.csv).
 
+The complete comparison dataset, descriptive statistics and reproducibility instructions are archived on Zenodo under CC BY 4.0: [Shevchuk, Ivan (2026), Paired timings for scan and min-heap merges in a POSIX-threaded integer sorter, version 1.0](https://doi.org/10.5281/zenodo.25395847).
+
 At 512 partitions and 16 workers, median merge time fell from 95.34 to 3.72 ms. The 25.62× merge gain became 12.21× end to end. At 16 partitions, the merge gained 2.23× but the full sort gained just 1.08×. The workers still had 4,096 elements each to sort.
 
 ## Checks and limits
